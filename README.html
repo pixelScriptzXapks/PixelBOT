@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MONKz FF Tools - README</title><meta name="theme-color" content="#04040f">
+<style>
+:root{--ac:#8b5cf6;--ac2:#c4b5fd;--pink:#e879f9;--cy:#38bdf8;--tx:#eef0ff;--mu:#9a9cc8}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:#04040f;color:var(--tx);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden;min-height:100vh}
+#space{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(ellipse at 50% 18%,#1a1050 0%,#080820 45%,#02020a 100%)}
+/* black hole */
+.bh{position:absolute;left:50%;top:150px;width:260px;height:260px;margin:-130px 0 0 -130px}
+.disk{position:absolute;inset:-70px;border-radius:50%;
+  background:conic-gradient(from 0deg,#ff7bf5,#7c3aed,#38bdf8,#0b0b2b 40%,#7c3aed 60%,#ff7bf5);
+  filter:blur(14px);opacity:.9;animation:spin 7s linear infinite;
+  -webkit-mask:radial-gradient(circle,transparent 38%,#000 40%,#000 62%,transparent 72%);mask:radial-gradient(circle,transparent 38%,#000 40%,#000 62%,transparent 72%)}
+.disk.b{inset:-30px;animation-duration:11s;animation-direction:reverse;opacity:.7;filter:blur(8px)}
+.core{position:absolute;inset:62px;border-radius:50%;background:#000;box-shadow:0 0 0 5px rgba(255,255,255,.08),0 0 60px 26px rgba(168,85,247,.75),inset 0 0 40px #000;animation:pulse 4s ease-in-out infinite}
+.ring{position:absolute;inset:50px;border-radius:50%;border:2px solid rgba(232,121,249,.55);box-shadow:0 0 22px #e879f9,inset 0 0 22px #8b5cf6;animation:pulse 4s ease-in-out infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.06)}}
+/* orbs */
+.orb{position:absolute;border-radius:50%;filter:blur(2px);animation:float linear infinite}
+@keyframes float{from{transform:translateY(105vh) scale(.6);opacity:0}10%{opacity:1}90%{opacity:1}to{transform:translateY(-12vh) scale(1.1);opacity:0}}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15;transform:scale(.6)}}
+/* orbiting planets */
+.orbit{position:absolute;left:50%;top:150px;border-radius:50%;border:1px dashed rgba(196,181,253,.18);animation:spin linear infinite}
+.orbit i{position:absolute;top:-7px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%}
+main{position:relative;z-index:2;max-width:640px;margin:0 auto;padding:300px 18px 60px}
+h1{text-align:center;font-size:clamp(28px,8vw,44px);letter-spacing:.2em;margin:0;
+  background:linear-gradient(180deg,#fff 10%,#c4b5fd 55%,#7c6bd6);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px rgba(139,92,246,.8));animation:glowt 3s ease-in-out infinite}
+@keyframes glowt{50%{filter:drop-shadow(0 0 32px rgba(232,121,249,.95))}}
+.tag{text-align:center;color:var(--ac2);letter-spacing:.5em;font-size:11px;margin:10px 0 34px;text-shadow:0 0 12px var(--ac)}
+.card{position:relative;background:rgba(18,16,56,.55);border:1px solid rgba(167,139,250,.3);border-radius:20px;padding:20px;margin:0 0 18px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 28px rgba(139,92,246,.18),inset 0 0 22px rgba(139,92,246,.07);transition:.25s}
+.card:hover{border-color:var(--ac);box-shadow:0 0 42px rgba(139,92,246,.45),inset 0 0 26px rgba(139,92,246,.12);transform:translateY(-2px)}
+.card h2{margin:0 0 12px;font-size:13px;letter-spacing:.3em;color:var(--ac2);text-shadow:0 0 10px var(--ac)}
+.feat{display:grid;gap:10px}
+.feat div{display:flex;gap:12px;align-items:flex-start}
+.feat em{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:17px;background:linear-gradient(145deg,#2a1d6b,#12103a);box-shadow:0 0 14px rgba(139,92,246,.5)}
+.feat b{display:block;letter-spacing:.08em}.feat span{color:var(--mu);font-size:14px}
+.step{display:flex;gap:14px;margin:0 0 14px}
+.n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,#6d28d9,#e879f9);box-shadow:0 0 18px #a855f7;animation:pulse 3s ease-in-out infinite}
+.step p{margin:2px 0 0;color:#d8d9f5;line-height:1.5}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:rgba(7,7,24,.8);border:1px solid rgba(167,139,250,.35);color:#e9d5ff;padding:2px 8px;border-radius:8px;font-size:13px;cursor:pointer;display:inline-block;margin:2px 0;text-shadow:0 0 8px rgba(168,85,247,.6)}
+code:hover{box-shadow:0 0 14px rgba(168,85,247,.7)}
+code.ok{border-color:#3df5a5;color:#3df5a5}
+.pages{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14px}.pages span{color:var(--mu)}
+ul{margin:0;padding-left:20px;color:#d8d9f5;line-height:1.7}li::marker{color:var(--pink)}
+.foot{text-align:center;color:var(--mu);letter-spacing:.3em;font-size:11px;margin-top:30px;text-shadow:0 0 10px var(--ac)}
+@media(max-width:520px){.bh{top:170px;transform:scale(.62)}.orbit{top:170px;transform-origin:center;scale:.62}main{padding-top:300px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<div id="space">
+  <div class="orbit" style="width:420px;height:420px;margin:-210px 0 0 -210px;animation-duration:22s"><i style="background:#38bdf8;box-shadow:0 0 18px 4px #38bdf8"></i></div>
+  <div class="orbit" style="width:560px;height:560px;margin:-280px 0 0 -280px;animation-duration:34s;animation-direction:reverse"><i style="background:#e879f9;box-shadow:0 0 18px 4px #e879f9"></i></div>
+  <div class="bh"><div class="disk"></div><div class="disk b"></div><div class="ring"></div><div class="core"></div></div>
+</div>
+<main>
+  <h1>MONKz</h1><div class="tag">FREE FIRE TOOLS · README</div>
+
+  <section class="card"><h2>WHAT YOU GET</h2><div class="feat">
+    <div><em>🔐</em><p style="margin:0"><b>Private access</b><span>Intro screen and an access-key login</span></p></div>
+    <div><em>🔎</em><p style="margin:0"><b>Player Info</b><span>Enter a UID: level, EXP, likes, ranks, bio, guild, pet</span></p></div>
+    <div><em>🏆</em><p style="margin:0"><b>Guild Glory</b><span>Pick 4 or 8 bots, region, guild ID, then START with a live log</span></p></div>
+    <div><em>📲</em><p style="margin:0"><b>Glory APK</b><span>Tap the logo to download the Android app</span></p></div>
+  </div></section>
+
+  <section class="card"><h2>DEPLOY IN 5 STEPS</h2>
+    <div class="step"><div class="n">1</div><p>Create a <b>new private</b> GitHub repo, for example <code>MONK-FF-Tools</code>. Upload everything <b>inside</b> this folder to the repo root (<code>Dockerfile</code>, <code>server.py</code>, <code>web/</code>, <code>bot/</code>), not the folder itself.</p></div>
+    <div class="step"><div class="n">2</div><p>Railway → <b>New Project</b> → <b>Deploy from GitHub repo</b>.</p></div>
+    <div class="step"><div class="n">3</div><p>Service → <b>Variables</b>. Add <code>AUTH_TOKEN</code> (your private access key, min 8 characters) and <code>ADMIN_PASSWORD</code> (a different password).</p></div>
+    <div class="step"><div class="n">4</div><p>Service → Settings → <b>Volumes</b>, mount path <code>/data</code>. It keeps your data after redeploys.</p></div>
+    <div class="step"><div class="n">5</div><p>Service → Settings → Networking → <b>Generate Domain</b>. Open the link and enter your <code>AUTH_TOKEN</code> to unlock.</p></div>
+  </section>
+
+  <section class="card"><h2>PAGES</h2><div class="pages">
+    <code>/</code><span>intro and access key</span>
+    <code>/home</code><span>dashboard</span>
+    <code>/info</code><span>player info</span>
+    <code>/glory</code><span>bot control panel: START, STOP, live log</span>
+    <code>/terminal</code><span>hidden raw terminal, only if the bot asks something the panel cannot answer</span>
+  </div></section>
+
+  <section class="card"><h2>GOOD TO KNOW</h2><ul>
+    <li>After a Railway redeploy the bot stops. Press <b>START</b> again.</li>
+    <li>Never put <code>AUTH_TOKEN</code> inside any file of the repo. Keep it only in Railway Variables.</li>
+    <li>Keep the repo <b>private</b>.</li>
+    <li>Click any <code>code</code> chip to copy it.</li>
+  </ul></section>
+  <div class="foot">MONKz · PERSONAL USE</div>
+</main>
+<script>
+const sp=document.getElementById('space');
+for(let i=0;i<70;i++){const s=document.createElement('div');s.className='star';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;opacity:${.3+Math.random()*.7}`;sp.appendChild(s)}
+const cols=['#8b5cf6','#e879f9','#38bdf8','#c4b5fd'];
+for(let i=0;i<16;i++){const o=document.createElement('div'),z=6+Math.random()*16,c=cols[i%4];
+  o.className='orb';o.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;background:radial-gradient(circle at 35% 35%,#fff,${c} 45%,transparent 72%);box-shadow:0 0 ${z*2}px ${z/2}px ${c};animation-duration:${9+Math.random()*14}s;animation-delay:${-Math.random()*20}s`;sp.appendChild(o)}
+document.querySelectorAll('code').forEach(c=>c.onclick=()=>{try{navigator.clipboard.writeText(c.textContent)}catch(e){}c.classList.add('ok');setTimeout(()=>c.classList.remove('ok'),700)});
+</script></body></html>
