@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MONKz GLORY - Tools</title>
+<meta name="theme-color" content="#070718"><meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/icon-192.png"><link rel="manifest" href="/manifest.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css"></head><body>
+<div class="wrap">
+  <div class="top"><img src="/logo.jpg" alt=""><div class="brand">MONKz<small>FREE FIRE TOOLS</small></div><div class="sp"></div>
+    <button class="btn ghost" id="lo">LOGOUT</button></div>
+  <h1>DASHBOARD</h1><p class="sub">Pick a tool</p>
+  <div class="grid">
+    <a class="card glass" href="/info"><div class="ic">🔎</div><div><b>PLAYER INFO</b><span>UID se level, EXP, guild, rank</span></div><div class="go">›</div></a>
+    <a class="card glass" href="/glory"><div class="ic">🏆</div><div><b>GUILD GLORY BOT</b><span>Bots, region, guild ID - start</span></div><div class="go">›</div></a>
+    <a class="card glass" href="https://www.mediafire.com/file/s1ime91wxbokr2w/MONKzGLORY.apk/file" target="_blank" rel="noopener"><div class="ic"><img src="/logo.jpg" alt=""></div><div><b>GLORY APK</b><span>Download the Android app</span></div><div class="go">⤓</div></a>
+  </div>
+  <div class="foot">MONKz · PERSONAL</div>
+</div>
+<script>document.getElementById('lo').onclick=async()=>{await fetch('/logout',{method:'POST'});location.href='/'}</script>
+</body></html>

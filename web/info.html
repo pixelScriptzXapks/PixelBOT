@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Player Info - MONKz</title>
+<meta name="theme-color" content="#070718"><meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css"></head><body>
+<div class="wrap">
+  <div class="top"><img src="/logo.jpg" alt=""><div class="brand">PLAYER INFO<small>MONKz TOOLS</small></div><div class="sp"></div><a class="btn ghost" href="/home">HOME</a></div>
+  <form class="glass" id="f" style="padding:16px;display:flex;gap:10px">
+    <input class="f" id="u" inputmode="numeric" placeholder="Player UID" autocomplete="off" style="flex:1;min-width:0">
+    <button class="btn" id="go">SEARCH</button></form>
+  <p class="err" id="e" style="margin:12px 4px"></p>
+  <div id="out"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id),out=$('out');
+const num=n=>(n==null?'-':Number(n).toLocaleString('en-IN'));
+function kv(a){return '<div class="kv">'+a.map(([k,v])=>`<div><small>${k}</small><span>${v}</span></div>`).join('')+'</div>'}
+function esc(s){const d=document.createElement('div');d.textContent=s==null?'-':String(s);return d.innerHTML}
+$('f').onsubmit=async ev=>{
+  ev.preventDefault();const uid=$('u').value.trim();$('e').textContent='';out.innerHTML='';
+  if(!/^\d{5,12}$/.test(uid)){$('e').textContent='Enter a valid numeric UID';return}
+  $('go').disabled=true;$('go').textContent='...';
+  out.innerHTML='<div class="glass" style="padding:18px;color:var(--mu);letter-spacing:.1em">Fetching player data… (first request can take ~30s)</div>';
+  try{
+    const r=await fetch('/api/info?uid='+uid);const j=await r.json();
+    if(!r.ok||j.status!=='success'){throw new Error(j.error||j.message||'Player not found')}
+    const g=j.guild||{},p=j.pet||{};
+    out.innerHTML=`<div class="glass" style="padding:18px">
+      <div style="font-size:24px;font-weight:700;word-break:break-word">${esc(j.nickname)}</div>
+      <div style="margin:8px 0 14px;display:flex;gap:8px;flex-wrap:wrap"><span class="chip">UID ${esc(j.uid)}</span><span class="chip">${esc(j.detected_region)}</span><span class="chip">LV ${esc(j.level)}</span></div>
+      ${kv([['EXP',num(j.exp)],['LIKES',num(j.likes)],['BR RANK',esc(j.br_rank)],['CS RANK',esc(j.cs_rank)],['CREATED',esc(j.account_created)],['LAST LOGIN',esc(j.last_login)]])}
+      <div style="margin:16px 0 8px;color:var(--ac2);letter-spacing:.2em;font-size:11px;font-weight:700">BIO</div>
+      <div style="background:rgba(7,7,24,.55);border:1px solid var(--line);border-radius:12px;padding:12px;white-space:pre-wrap;word-break:break-word">${esc(j.bio)}</div>
+      ${g.guild_id?`<div style="margin:16px 0 8px;color:var(--ac2);letter-spacing:.2em;font-size:11px;font-weight:700">GUILD</div>
+      ${kv([['NAME',esc(g.name)],['GUILD ID',esc(g.guild_id)],['LEVEL',esc(g.level)],['MEMBERS',esc(g.members)],['LEADER',esc(g.leader_name)],['LEADER UID',esc(g.leader_uid)]])}`:''}
+      ${p.pet_id?`<div style="margin-top:12px">${kv([['PET ID',esc(p.pet_id)],['PET LEVEL',esc(p.level)]])}</div>`:''}
+    </div>`;
+  }catch(x){out.innerHTML='';$('e').textContent=x.message||'Failed'}
+  $('go').disabled=false;$('go').textContent='SEARCH'};
+</script></body></html>
